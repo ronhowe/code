@@ -18,9 +18,7 @@ process {
     Write-Debug "Processing $($MyInvocation.MyCommand.Name)"
 
     (Import-PowerShellDataFile -Path $Path).Modules |
-    Where-Object {
-        $_.CompatiblePSEditions -contains $PSEdition
-    } |
+    Where-Object { $_.CompatiblePSEditions -contains $PSEdition } |
     ForEach-Object {
         $moduleName = $_.Name
         $moduleVersion = $_.Version
